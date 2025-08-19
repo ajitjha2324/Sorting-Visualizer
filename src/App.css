@@ -1,0 +1,123 @@
+/* --- Base reset (stop the old body-centering that broke layout) --- */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  background: radial-gradient(1200px 800px at 20% -10%, #2a2b4a 0%, #1e1f33 45%, #141528 100%);
+  color: #e9eef4;
+}
+
+/* --- Shell --- */
+.app-shell {
+  max-width: 1100px;
+  margin: 24px auto 48px;
+  padding: 0 16px;
+}
+
+/* --- Header --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.title {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.3px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+/* --- Control panel --- */
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 16px;
+  margin: 8px 0 18px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(8px);
+}
+.group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.group label {
+  font-size: 14px;
+  opacity: 0.9;
+}
+.group input[type="range"] {
+  width: 160px;
+}
+
+/* --- Visual card --- */
+.visual-card {
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+}
+.bars-wrap {
+  --bar-gap: 4px;
+  height: 420px;
+  width: 960px;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--bar-gap);
+  padding: 8px 6px;
+}
+
+/* Bar colors */
+:root {
+  --bar-normal: linear-gradient(180deg, #52d0ff 0%, #1a7cff 100%);
+  --bar-compare: linear-gradient(180deg, #ff736a 0%, #ff2f8a 100%);
+}
+
+.array-bar {
+  width: var(--bar-w, 8px);
+  background: var(--bar-normal);
+  border-radius: 6px 6px 0 0;
+  transition: height .18s ease, background .18s ease;
+  box-shadow: 0 6px 18px rgba(10, 32, 80, 0.45);
+}
+
+/* --- Action buttons --- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 16px;
+}
+.btn {
+  appearance: none;
+  border: none;
+  padding: 10px 16px;
+  font-weight: 600;
+  border-radius: 10px;
+  color: #0b0e14;
+  background: linear-gradient(135deg, #79ffe1 0%, #a8e0ff 100%);
+  cursor: pointer;
+  transition: transform .08s ease, box-shadow .2s ease, opacity .2s ease;
+  box-shadow: 0 8px 18px rgba(85, 200, 255, 0.25);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(85,200,255,0.33); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.primary {
+  background: linear-gradient(135deg, #ffcf6b 0%, #ff8a61 100%);
+  box-shadow: 0 8px 18px rgba(255, 138, 97, 0.28);
+}
+.primary:hover { box-shadow: 0 10px 22px rgba(255,138,97,0.38); }
